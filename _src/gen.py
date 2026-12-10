@@ -86,7 +86,7 @@ def page(lang,title,body,alt_url,desc=""):
     t=T[lang]
     return f"""<!DOCTYPE html><html lang="{t['lang_attr']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc or t['sub'])}">
-<link rel="stylesheet" href="/assets/style.css"><link rel="alternate" hreflang="{'en' if lang=='de' else 'de'}" href="{alt_url}"></head><body>
+<link rel="stylesheet" href="/assets/style.css?v=3"><link rel="alternate" hreflang="{'en' if lang=='de' else 'de'}" href="{alt_url}"></head><body>
 <header><a class="brand" href="{t['home']}">Mohammadreza Asgarian</a><nav><a href="{t['home']}#work">{t['work']}</a><a href="{t['home']}#about">{t['about']}</a><a href="{t['home']}#contact">{t['contact']}</a><a href="{alt_url}" lang="{'en' if lang=='de' else 'de'}">{t['other']}</a></nav></header>
 {body}
 <footer><span>© 2026 Mohammadreza Asgarian</span><span><a href="/impressum.html">{t['imp']}</a><a href="/datenschutz.html">{t['ds']}</a></span></footer></body></html>"""
