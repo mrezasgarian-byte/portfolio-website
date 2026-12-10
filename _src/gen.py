@@ -23,7 +23,7 @@ for p in P:
         im=load(src); im.thumbnail((2400,2400),Image.LANCZOS)
         fn=f"{i:02d}.jpg"; im.save(f"{d}/{fn}",quality=84,optimize=True,progressive=True)
         p['files'].append((fn,im.size))
-    c=load(p['imgs'][p.get('cover',0)])
+    c=load(p.get('cover_src') or p['imgs'][p.get('cover',0)])
     from PIL import ImageOps
     ImageOps.fit(c,(900,675),Image.LANCZOS).save(f"{d}/cover.jpg",quality=82,optimize=True,progressive=True)
 shutil.copy("/tmp/cvbuild/photo.png",f"{OUT}/img/portrait.png")
