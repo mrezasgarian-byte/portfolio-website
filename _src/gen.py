@@ -2,6 +2,7 @@ import os, shutil, sys, html
 sys.path.insert(0,'/tmp/site_src')
 from data import P
 from PIL import Image
+Image.MAX_IMAGE_PIXELS=None
 OUT="/tmp/site"
 shutil.rmtree(OUT,ignore_errors=True)
 os.makedirs(OUT+"/img"); os.makedirs(OUT+"/projekte"); os.makedirs(OUT+"/en/projects"); os.makedirs(OUT+"/cv"); os.makedirs(OUT+"/assets")
@@ -14,7 +15,7 @@ for p in P:
     d=f"{OUT}/img/{p['slug']}"; os.makedirs(d)
     p['files']=[]
     for i,src in enumerate(p['imgs'],1):
-        im=Image.open(src).convert("RGB"); im.thumbnail((2000,2000),Image.LANCZOS)
+        im=Image.open(src).convert("RGB"); im.thumbnail((2400,2400),Image.LANCZOS)
         fn=f"{i:02d}.jpg"; im.save(f"{d}/{fn}",quality=84,optimize=True,progressive=True)
         p['files'].append((fn,im.size))
     c=Image.open(src if False else p['imgs'][0]).convert("RGB")
@@ -42,7 +43,7 @@ h2.sec{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--
 .card:hover img{opacity:.85}
 .card h3{font-size:17px;margin:12px 0 2px;font-weight:600}.card span{font-size:14px;color:var(--mute)}
 .about{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:start;padding-bottom:20px}
-.about img{width:200px;border-radius:4px}
+.about img{width:200px;height:auto;border-radius:4px}
 @media(max-width:700px){.about{grid-template-columns:1fr}}
 .btn{display:inline-block;border:1px solid var(--ink);padding:9px 16px;text-decoration:none;font-size:14px;margin:6px 8px 0 0}
 .btn:hover{background:var(--ink);color:#fff}
@@ -51,7 +52,7 @@ h2.sec{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--
 .proj-head h1{font-size:clamp(28px,3.6vw,40px);margin:0 0 6px;line-height:1.2}
 .meta{color:var(--mute);font-size:15px;margin:0 0 20px}
 .facts{font-size:15px}.facts dt{font-weight:600;margin-top:12px}.facts dd{margin:2px 0 0;color:#333}
-.gallery img{width:100%;display:block;margin:0 0 22px}
+.gallery img{width:auto;max-width:100%;height:auto;display:block;margin:0 auto 22px}
 .back{display:inline-block;margin:10px 0 60px;font-size:14px;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding:28px 5vw;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:60px}
 footer a{color:var(--mute);margin-left:14px}
