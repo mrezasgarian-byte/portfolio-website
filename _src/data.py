@@ -205,3 +205,4 @@ SH="/tmp/sheets_keep/"
 _by['x-lock']['cover_src']=SQ+"xhero.jpg"; _by['x-lock']['imgs']=[SH+f"xlock_p0{n}.jpg" for n in (5,6,7,8,9)]
 _by['kinetic-dome']['cover_src']=SQ+"dhero.png"; _by['kinetic-dome']['imgs']=[SH+f"dome_p{n}.jpg" for n in (11,12,13)]
 _by['wosyho']['cover_src']=SQ+"modular_hero_original.png"; _by['wosyho']['imgs']=[SH+f"wosyho_p{n}.jpg" for n in range(15,22)]
+_by['wosyho'].pop('cover_src',None)  # cover = first sheet (user request)
