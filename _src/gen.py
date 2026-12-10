@@ -11,14 +11,19 @@ EMAIL="mohammadreza.asgarian@stud.th-owl.de"
 BEH="https://www.behance.net/mohamadasgaria2"
 
 # images
+def load(src):
+    im=Image.open(src)
+    if im.mode in ("RGBA","LA","P"):
+        im=im.convert("RGBA"); bg=Image.new("RGB",im.size,"white"); bg.paste(im,mask=im.split()[3]); return bg
+    return im.convert("RGB")
 for p in P:
     d=f"{OUT}/img/{p['slug']}"; os.makedirs(d)
     p['files']=[]
     for i,src in enumerate(p['imgs'],1):
-        im=Image.open(src).convert("RGB"); im.thumbnail((2400,2400),Image.LANCZOS)
+        im=load(src); im.thumbnail((2400,2400),Image.LANCZOS)
         fn=f"{i:02d}.jpg"; im.save(f"{d}/{fn}",quality=84,optimize=True,progressive=True)
         p['files'].append((fn,im.size))
-    c=Image.open(src if False else p['imgs'][0]).convert("RGB")
+    c=load(p['imgs'][p.get('cover',0)])
     from PIL import ImageOps
     ImageOps.fit(c,(900,675),Image.LANCZOS).save(f"{d}/cover.jpg",quality=82,optimize=True,progressive=True)
 shutil.copy("/tmp/cvbuild/photo.png",f"{OUT}/img/portrait.png")
@@ -64,7 +69,7 @@ T={
 "de":dict(work="Arbeiten",about="Über mich",contact="Kontakt",other="EN",
   hero="Architekturvisualisierung und Architektur – fotorealistische Bilder, die Entwürfe verständlich und überzeugend machen.",
   sub="Mohammadreza Asgarian · Architekturvisualisierer und Architekturdesigner in Detmold. Über 150 Visualisierungen für niederländische Wohnungsbauprojekte, Technical Director bei DreamVisuals Studio, Master Integrated Design an der TH OWL.",
-  cats=[("viz","Visualisierung"),("arch","Architektur & Wettbewerbe"),("study","Masterstudium TH OWL"),("personal","Freie Arbeiten")],
+  cats=[("viz","Visualisierung"),("arch","Architektur & Wettbewerbe"),("study","Masterstudium TH OWL"),("product","Produktvisualisierung"),("personal","Freie Arbeiten")],
   bio="Ich verbinde ein Architekturstudium mit über fünf Jahren Praxis in der fotorealistischen Visualisierung. Bei DreamVisuals Studio war ich als ArchViz Artist und Technical Director für Bildqualität, Workflows und Teamentwicklung verantwortlich – mit über 150 Visualisierungen für mehr als 30 Projekte in den Niederlanden und über 3.000 Produktrenderings. Zuvor habe ich an realisierten Bauten und Wettbewerben im Iran mitgearbeitet, darunter ein mit dem 1. Preis des National Architect Award 2024 ausgezeichnetes Seniorenwohnheim. Derzeit studiere ich Integrated Design (M.Eng.) an der TH OWL mit Schwerpunkt Computational Design und Holzbau.",
   open="Offen für Festanstellungen in Architekturvisualisierung und Architektur.",
   cv1="Lebenslauf · Visualisierung (PDF)",cv2="Lebenslauf · Architektur (PDF)",
@@ -74,7 +79,7 @@ T={
 "en":dict(work="Work",about="About",contact="Contact",other="DE",
   hero="Architectural visualization and architecture – photorealistic images that make designs clear and convincing.",
   sub="Mohammadreza Asgarian · architectural visualization artist and architectural designer based in Detmold, Germany. 150+ visualizations for Dutch housing projects, Technical Director at DreamVisuals Studio, M.Eng. Integrated Design at TH OWL.",
-  cats=[("viz","Visualization"),("arch","Architecture & Competitions"),("study","Master's studies, TH OWL"),("personal","Personal work")],
+  cats=[("viz","Visualization"),("arch","Architecture & Competitions"),("study","Master's studies, TH OWL"),("product","Product visualization"),("personal","Personal work")],
   bio="I combine a degree in architecture with more than five years of photorealistic visualization practice. At DreamVisuals Studio I worked as ArchViz artist and Technical Director, responsible for image quality, workflows and team development, delivering 150+ visualizations for 30+ projects in the Netherlands and 3,000+ product renders. Before that I worked on built projects and competitions in Iran, including an elderly care house that won first prize at the National Architect Award 2024. I am currently studying Integrated Design (M.Eng.) at TH OWL, focusing on computational design and timber construction.",
   open="Open to full-time roles in architectural visualization and architecture.",
   cv1="CV · Visualization (PDF, German)",cv2="CV · Architecture (PDF, German)",
@@ -86,7 +91,7 @@ def page(lang,title,body,alt_url,desc=""):
     t=T[lang]
     return f"""<!DOCTYPE html><html lang="{t['lang_attr']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc or t['sub'])}">
-<link rel="stylesheet" href="/assets/style.css?v=3"><link rel="alternate" hreflang="{'en' if lang=='de' else 'de'}" href="{alt_url}"></head><body>
+<link rel="stylesheet" href="/assets/style.css?v=4"><link rel="alternate" hreflang="{'en' if lang=='de' else 'de'}" href="{alt_url}"></head><body>
 <header><a class="brand" href="{t['home']}">Mohammadreza Asgarian</a><nav><a href="{t['home']}#work">{t['work']}</a><a href="{t['home']}#about">{t['about']}</a><a href="{t['home']}#contact">{t['contact']}</a><a href="{alt_url}" lang="{'en' if lang=='de' else 'de'}">{t['other']}</a></nav></header>
 {body}
 <footer><span>© 2026 Mohammadreza Asgarian</span><span><a href="/impressum.html">{t['imp']}</a><a href="/datenschutz.html">{t['ds']}</a></span></footer></body></html>"""
@@ -109,10 +114,11 @@ for lang in ("de","en"):
     for p in P:
         facts=""
         if p['year']: facts+=f"<dt>{t['year']}</dt><dd>{p['year']}</dd>"
-        facts+=f"<dt>{t['role']}</dt><dd>{html.escape(L(p,'role'))}</dd><dt>{t['tools']}</dt><dd>{html.escape(p['tools'])}</dd>"
+        if L(p,'role'): facts+=f"<dt>{t['role']}</dt><dd>{html.escape(L(p,'role'))}</dd>"
+        facts+=f"<dt>{t['tools']}</dt><dd>{html.escape(p['tools'])}</dd>"
         if p['credits']: facts+=f"<dt>{t['credits']}</dt><dd>{html.escape(p['credits'])}</dd>"
         gal="".join(f'<img src="/img/{p["slug"]}/{fn}" width="{w}" height="{h}" alt="{html.escape(L(p,"title"))} {i+1}" loading="{"eager" if i==0 else "lazy"}">' for i,(fn,(w,h)) in enumerate(p['files']))
-        body=f"""<main class="wrap"><section class="proj-head"><div><h1>{html.escape(L(p,'title'))}</h1><p class="meta">{html.escape(L(p,'type'))} · {html.escape(L(p,'place'))}</p><p>{html.escape(L(p,'text'))}</p></div><dl class="facts">{facts}</dl></section>
+        body=f"""<main class="wrap"><section class="proj-head"><div><h1>{html.escape(L(p,'title'))}</h1><p class="meta">{html.escape(L(p,'type'))}{(' · '+html.escape(L(p,'place'))) if L(p,'place') else ''}</p><p>{html.escape(L(p,'text'))}</p></div><dl class="facts">{facts}</dl></section>
 <section class="gallery">{gal}</section><a class="back" href="{t['home']}#work">{t['back']}</a></main>"""
         alt=(f"/en/projects/{p['slug']}.html" if lang=="de" else f"/projekte/{p['slug']}.html")
         out=(f"{OUT}/projekte/{p['slug']}.html" if lang=="de" else f"{OUT}/en/projects/{p['slug']}.html")

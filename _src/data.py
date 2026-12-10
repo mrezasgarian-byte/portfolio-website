@@ -124,3 +124,78 @@ dict(slug="freie-arbeiten",cat="personal",year="",
  tools="3ds Max, V-Ray, Phoenix FD, Photoshop",
  credits=""),
 ]
+
+# ---- update from POHL portfolio InDesign links (Dec 2026) ----
+U="/mnt/user-data/uploads/"
+UF=U+"University Files/"
+DV=UF+"Dream Visuals/"
+SQ=U+"POHL Portfolio/assets/square/"
+CD=U+"Computational Design II/"
+DT=U+"20260311 - DT/renderoutput/"
+JH=UF+"CPMC/Jahangiri/"
+FZ=UF+"LP Office/Farzanegan/"
+VP="3D-Visualisatie_3D-Rendering_Artist-impressie_Render_Artist-Impression_Interior-Impression_interieur-impressies_Visuals-_"
+_by={p['slug']:p for p in P}
+_by['house-no-3']['imgs']=[JH+f for f in ["00FI.jpg","837A5795.jpg","837A5792.jpg","837A5667_1.jpg","837A3539.jpg","837A3378.jpg","837A3404.jpg","837A3517.jpg","837A3564.jpg","837A3577.jpg","837A3591.jpg","Site_Diagram.jpg","Isometric.jpg","Section.jpg","South_Elevation.jpg","1st_Floor.jpg"]]
+_by['farzanegan']['imgs']=[FZ+f for f in ["Birdeye.jpg","342E2151EAF6DA63BE851E017A82A2E5.jpg","3E3A785AC1D6BA3BEBF553C8705F28C0.jpg","DF009283B3C6CAFFC18694771FB6A630.jpg","D9480B0EB85A088DDB41B2EC9BD0001E.jpg","2C598626ED077484A57C7AA5B5CBFF6B.jpg","D0B4652CCD53F5CE5E56B2CD377173DF.jpg","Site-Plan.jpg","plans.jpg","section.jpg","isometric.jpg","3.jpg"]]
+_by['x-lock']['imgs']=[SQ+f for f in ["xhero.jpg","physical.png","xprocess.png","xparts.png","xassembly.png","xsystem.png","canny.jpg","depth.jpg"]]
+_by['kinetic-dome']['imgs']=[SQ+"dhero.png",SQ+"dstage8.png",SQ+"dnesting.png",SQ+"dpanels.png",DT+"2/2.jpg",DT+"3/3.jpg",SQ+"dhinge.png",SQ+"dbearing.png",DT+"5/5_Interactive LightMix copy.jpg",DT+"6/6_Interactive LightMix copy1.jpg",DT+"7/7_Interactive LightMixcopy1.jpg"]
+_by['wosyho']['imgs']=[SQ+"modular_hero_original.png",CD+"26.png",CD+"20.png",SQ+"m16.png.png",SQ+"m21.png.png",SQ+"m23.png.png",SQ+"m24.png.png",CD+"8.png",CD+"Output/3.png",CD+"Output/4.png",CD+"Output/5.png",CD+"Output/6.png",CD+"Output/7.png"]
+_by['clou']['cat']="product"
+_by['clou']['imgs']=_by['clou']['imgs']+[DV+"Clou/"+f for f in ["Solium-1-Extra_20.jpg","Solium-2-Extra_05.jpg","InsideOutside_01.jpg","Nookwit_02.jpg","New-Wash-Me-Countertop-Extra_06.jpg","CeilingWood_03.jpg","CL_07.36.030.21-Ceiling-wood-01A-3840x3840.jpg"]]
+
+DVC="Visualisierung: Mohammadreza Asgarian in Zusammenarbeit mit / in collaboration with DreamVisuals Studio"
+def dv(slug,title,year,place_de,place_en,imgs):
+    return dict(slug=slug,cat="viz",year=year,de_title=title,en_title=title,de_place=place_de,en_place=place_en,
+      de_type="Architekturvisualisierung",en_type="Architectural visualization",imgs=imgs,
+      de_text=f"Außenvisualisierung für das Wohnungsbauprojekt {title} ({year}), erstellt bei DreamVisuals Studio für einen niederländischen Auftraggeber.",
+      en_text=f"Exterior visualization for the {title} residential project ({year}), produced at DreamVisuals Studio for a Dutch client.",
+      de_role="",en_role="",tools="3ds Max, Corona Renderer, Forest Pack, RailClone, Photoshop",credits=DVC)
+NL_DE,NL_EN="Niederlande","Netherlands"
+NEW_VIZ=[
+ dv("weespersluis","Weespersluis","2023","Weesp, Niederlande","Weesp, Netherlands",[DV+"Weespersluise/"+f for f in [VP+"Weespersluis_58.jpg","Ext_Cam_14_Summer_6thRound_Test_02.jpg","Ext_Cam_2_5thRound_Test.jpg"]]),
+ dv("kwadijkerpark","Kwadijkerpark","2023",NL_DE,NL_EN,[DV+"Kwadijkerpark/"+f for f in [VP+"Kwadijkerpark_113.jpg","Kwadijkerpark_Ext_Cam_C.jpg"]]),
+ dv("kiem-wonen","Kiem Wonen","2024",NL_DE,NL_EN,[DV+"kiemwonen/"+VP+f"kiemwonen_{n}.jpg" for n in (31,32,33)]),
+ dv("de-fonkeling","De Fonkeling","2024",NL_DE,NL_EN,[DV+"De Fonkeling/"+VP+"De-Fonkeling_4.jpg"]),
+ dv("suytkade","Suytkade","2022","Helmond, Niederlande","Helmond, Netherlands",[DV+"Suytkade/"+VP+"Wonen-op-suyt_112.jpg"]),
+ dv("klooster","Klooster","2022",NL_DE,NL_EN,[DV+"Kloostergebouw/Ext_Cam_A_06_01_Interactive LightMix.jpg"]),
+ dv("flora-23","Flora 23","2022",NL_DE,NL_EN,[DV+"Flora23/"+f for f in ["Ext_Cam_E_Test_03.jpg","Ext_Cam_B_Test_06.jpg",VP+"Flora23_-139.jpg"]]),
+ dv("hazenwinkel","Hazenwinkel","2021",NL_DE,NL_EN,[DV+"Hazenwinkel/"+f for f in [VP+"Hazenwinkel-_87.jpg",VP+"Hazenwinkel-_78.jpg",VP+"Hazenwinkel-_79.jpg","Ext_Hazenwinkel_Cam_7_2023.jpg"]]),
+ dv("de-veste","De Veste","2021","Brandevoort, Helmond, Niederlande","Brandevoort, Helmond, Netherlands",[DV+"De Veste/"+VP+f"De-Veste_{n}.jpg" for n in (131,132,133)]),
+ dv("maarheeze","Maarheeze","2021","Maarheeze, Niederlande","Maarheeze, Netherlands",[DV+"Maarheeze/maarheze_Landscape_test_14.jpg"]),
+ dv("hooghe-heer","Hooghe Heer","2020","Eindhoven, Niederlande","Eindhoven, Netherlands",[DV+"Meerrijk-Hooghe-Heer-Eindhoven/"+f for f in [VP+"Hooge-Heer_89.jpg",VP+"Hooge-Heer_90.jpg","3D-Visualisatie_3D-Rendering_3D-Visualiser_Artist-impressie_Render_3D-Architectuur_Artist-Impression_Vogelvluchtperspectief_Vogelvlucht_Drone_Hoogheheer.jpg"]]),
+ dv("rosmalen","Rosmalen","2019","Rosmalen, Niederlande","Rosmalen, Netherlands",[DV+"Rosmalen/"+f for f in ["Indigoweg-02_uid_6203e803794b8.jpg","3D-Visualisatie-_3D-Rendering_Artist-impressie_Artist-Impressions_Interior-Impression_Interieur-Impressie_Exterieur-Impressies_-Exterieur-Visualisatie_vogelvluchtperspect_Rosmalen.jpg","3D-Visualisatie-_3D-Rendering_Artist-impressie_Artist-Impressions_Interior-Impression_Interieur-Impressie_Exterieur-Impressies_-Exterieur-Visualisatie_vogelvluchtperspect_Rosmalen_02.jpg"]]),
+ dv("urby-dallas","URBY Dallas","2019","Dallas, USA","Dallas, USA",[DV+"URBY Dalas/Architectenweb - Bouwstart twee nieuwe Urby-projecten aanstaande - Beeld 4 - Copyright concrete.jpg",DV+"URBY Dalas/Architectenweb - Bouwstart twee nieuwe Urby-projecten aanstaande - Beeld 6 - Copyright concrete.jpg"]),
+]
+for p in NEW_VIZ:
+    if p['slug']=="urby-dallas": p['de_text']="Außenvisualisierung für ein URBY-Wohnprojekt in Dallas (2019), erstellt bei DreamVisuals Studio."; p['en_text']="Exterior visualization for an URBY residential project in Dallas (2019), produced at DreamVisuals Studio."
+
+OR=UF+"Other Renders/"
+def pers(slug,de_t,en_t,year,de_text,en_text,tools,imgs):
+    return dict(slug=slug,cat="personal",year=year,de_title=de_t,en_title=en_t,de_place="",en_place="",
+      de_type="Freie Arbeit",en_type="Personal project",imgs=imgs,de_text=de_text,en_text=en_text,
+      de_role="Eigene Arbeit: Modellierung, Texturierung, Licht, Post-Production.",en_role="Own work: modelling, texturing, lighting, post-production.",tools=tools,credits="")
+NEW_PERS=[
+ pers("frozen-in-time","Frozen in Time","Frozen in Time","",
+  "Inspiriert vom Mercedes-Benz-Resin-Projekt: Eine G-Klasse ist wie eingefroren in einem bernsteinfarbenen Harzblock eingeschlossen, betrachtet von einem Kind – Bewahrung, Erinnerung und Bewunderung für Fahrzeugdesign. Schwerpunkt auf Material, Reflexionen und dramatischer Lichtführung.",
+  "Inspired by the Mercedes-Benz Resin Project: a G-Class cast in an amber block of resin as if frozen in time, watched by a child. Themes of preservation, memory and admiration for automotive design, with a focus on material, reflections and dramatic lighting.",
+  "3ds Max, V-Ray, Photoshop",[OR+"20180322_160525.jpg"]),
+ pers("cafe-atmosphere","Café Atmosphere","Café Atmosphere","",
+  "Nachbau eines Cafés in Isfahan nach einem eigenen Foto. Ziel war es, Atmosphäre, Licht und Materialität des Raums zu übertragen – das Zusammenspiel von Metall, Holz und Stoff und das warme Innenlicht.",
+  "Recreating a café-restaurant in Isfahan from my own photograph. The goal was to translate the space's mood, lighting and materiality: the interplay of metal, wood and fabric and the warm interior light.",
+  "3ds Max, V-Ray, Photoshop",["/tmp/fullpdf/p-001.jpg"]),
+ pers("dynamic-drifting","Dynamic Drifting","Dynamic Drifting","",
+  "Entstanden als technische Studie zur Rauchsimulation: Ein gelber Mustang driftet über den Asphalt, die Rauchspur folgt der Fahrzeugbewegung. Schwerpunkte: Simulation, Fahrzeugmaterialien, Licht und Komposition.",
+  "Started as a technical study of smoke simulation: a yellow Mustang drifting across the asphalt, with a smoke trail that follows the car's motion. Focus on simulation, vehicle materials, lighting and composition.",
+  "3ds Max, V-Ray, Phoenix FD, Photoshop",[OR+"Final_mustang.jpg"]),
+ pers("house-t","House T","House T","",
+  "Lichtstudie nach einer Fotografie von House T (Tsukano Architect Office): Atmosphäre, Lichtrichtung, Farbtemperatur und Materialien wurden möglichst nah am Original nachgebildet.",
+  "A lighting study based on a photograph of House T by Tsukano Architect Office, recreating its atmosphere, light direction, colour temperature and materials as closely as possible.",
+  "3ds Max, V-Ray, Photoshop",[OR+"pic3.jpg"]),
+]
+_order=[]
+for p in P:
+    if p['slug']=="freie-arbeiten": continue
+    _order.append(p)
+    if p['slug']=="kopskwartier": _order+=NEW_VIZ
+P[:]=_order+NEW_PERS
